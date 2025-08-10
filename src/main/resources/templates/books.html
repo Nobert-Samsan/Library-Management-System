@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <a class="navbar-brand text-white" th:href="@{/books}">Library Management</a>
+</nav>
+
+<div class="container mt-4">
+    <h2>Book List</h2>
+
+    <form method="get" th:action="@{/books}" class="form-inline mb-3">
+        <input type="text" name="keyword" th:value="${keyword}" class="form-control mr-2" placeholder="Search by Title/Author">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <a th:href="@{/books/new}" class="btn btn-success mb-3">Add Book</a>
+
+    <table class="table table-bordered">
+        <thead class="thead-dark">
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Year</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.isbn}"></td>
+            <td th:text="${book.publishedYear}"></td>
+            <td th:text="${book.available ? 'Yes' : 'No'}"></td>
+            <td>
+                <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn btn-primary btn-sm">Edit</a>
+                <a th:href="@{/books/{id}(id=${book.id})}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
